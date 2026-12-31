@@ -183,17 +183,18 @@
   <div class="footer">
     Paths: <code>METHOD.md</code> · <code>pcds.py</code> · <code>pc-tam-series.json</code> (units + asp_usd) · <code>PC-Demand-Signal-v0.xlsx</code> · <code>last-state.json</code><br/>
     Scenarios: prompt Leonidas — SoftLanding / SoftLanding_Full / HardElasticity / AI_CapEx_Cut / AI_CapEx_Surge<br/>
-    Semi Desk PCDS v0.2.1 — recreation signal · Inform only — no brokerage
+    <strong>Method note:</strong> Memory relief counts only when PC ASPs fall (adopted Dec 31, 2026)<br/>
+    Semi Desk PCDS v0.3 — recreation signal · Inform only — no brokerage
   </div>
 </div>
 
 <script>
 const PCDS = {
   "asof": "2026-12-02",
-  "method": "Recreation / Semi Desk PCDS v0.2.1",
-  "version": "0.2.1",
+  "method": "Recreation / Semi Desk PCDS v0.3",
+  "version": "0.3",
   "scenario": "Base",
-  "label_required": "Semi Desk PCDS v0.2.1 \u2014 recreation signal",
+  "label_required": "Semi Desk PCDS v0.3 \u2014 recreation signal",
   "inputs": {
     "dram_qoq_pct": 15.5,
     "nand_qoq_pct": 12.5,
@@ -255,7 +256,19 @@ const PCDS = {
     "note": "composite >= +0.5 \u2192 +2; -0.5 < composite < +0.5 \u2192 0; composite <= -0.5 \u2192 \u22122"
   },
   "inform_only": true,
-  "no_brokerage": true
+  "no_brokerage": true,
+  "A_raw": 1.41,
+  "A_effective": 1.41,
+  "A_prev": 1.41,
+  "memory_rule": "asymmetric_asp_gated_sticky_v0.3",
+  "memory_rule_detail": {
+    "adopted": "2026-12-31",
+    "approval": "approved by Matt Craska (via Leonidas card, Dec 31 8:50 AM CT)",
+    "note": "Memory relief counts only when PC ASPs fall (adopted Dec 31, 2026)",
+    "branch": "raw_at_or_above_prev",
+    "a_prev_source": "carried_same_inputs",
+    "us_asp_yoy_pct": 12.0
+  }
 };
 const TAM = {
   "asof": "2026-09-16",
